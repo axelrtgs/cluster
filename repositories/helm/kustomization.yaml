@@ -6,6 +6,7 @@ metadata:
 resources:
   - cilium.yaml
   - cloudnative-pg.yaml
+  - envoyproxy.yaml
   - home-ops-mirror.yaml
   - ingress-nginx.yaml
   - jetstack.yaml
