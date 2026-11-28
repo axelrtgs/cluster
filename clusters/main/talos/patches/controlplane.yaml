@@ -7,9 +7,6 @@ machine:
       allowedKubernetesNamespaces:
         - system-upgrade
 cluster:
-  controllerManager:
-    extraArgs:
-      bind-address: 0.0.0.0
   etcd:
     extraArgs:
       listen-metrics-urls: http://0.0.0.0:2381
@@ -34,23 +31,30 @@ cluster:
               - snapshot-controller
               - volsync
               - flux-system
-  scheduler:
-    extraArgs:
-      bind-address: 0.0.0.0
-    config:
-      apiVersion: kubescheduler.config.k8s.io/v1
-      kind: KubeSchedulerConfiguration
-      profiles:
-        - pluginConfig:
-            - args:
-                defaultConstraints:
-                  - maxSkew: 1
-                    topologyKey: kubernetes.io/hostname
-                    whenUnsatisfiable: ScheduleAnyway
-                defaultingType: List
-              name: PodTopologySpread
-          plugins:
-            score:
-              disabled:
-                - name: ImageLocality
-          schedulerName: default-scheduler
+---
+apiVersion: v1alpha1
+kind: KubeControllerManagerConfig
+extraArgs:
+  bind-address: 0.0.0.0
+---
+apiVersion: v1alpha1
+kind: KubeSchedulerConfig
+extraArgs:
+  bind-address: 0.0.0.0
+config:
+  apiVersion: kubescheduler.config.k8s.io/v1
+  kind: KubeSchedulerConfiguration
+  profiles:
+    - pluginConfig:
+        - args:
+            defaultConstraints:
+              - maxSkew: 1
+                topologyKey: kubernetes.io/hostname
+                whenUnsatisfiable: ScheduleAnyway
+            defaultingType: List
+          name: PodTopologySpread
+      plugins:
+        score:
+          disabled:
+            - name: ImageLocality
+      schedulerName: default-scheduler

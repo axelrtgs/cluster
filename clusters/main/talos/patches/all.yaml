@@ -31,11 +31,6 @@ machine:
           - bind
           - rshared
           - rw
-  features:
-    hostDNS:
-      enabled: true
-      forwardKubeDNSToHost: true
-      resolveMemberNames: true
   sysctls:
     fs.inotify.max_queued_events: "65536"
     fs.inotify.max_user_instances: "8192"
@@ -97,4 +92,10 @@ machine:
           - https://quay.io
           - https://oci.trueforge.org
 # No DockerHub credentials provided
-    
+---
+apiVersion: v1alpha1
+kind: ResolverConfig
+hostDNS:
+  enabled: true
+  forwardKubeDNSToHost: true
+  resolveMemberNames: true
