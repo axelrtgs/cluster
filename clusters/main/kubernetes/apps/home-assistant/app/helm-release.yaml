@@ -67,7 +67,6 @@ spec:
                     monitoring:
                         disableDefaultQueries: false
                         enablePodMonitor: true
-                    pgVersion: 16
                     pooler:
                         enabled: false
                     recovery:
