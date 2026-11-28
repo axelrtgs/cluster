@@ -9,7 +9,7 @@ spec:
     chart:
         spec:
             chart: authelia
-            version: 34.2.6
+            version: 35.0.0
             sourceRef:
                 kind: HelmRepository
                 name: truecharts
@@ -130,30 +130,32 @@ spec:
                     user: uid=ldap,ou=people,${LLDAP_LDAP_BASE_DN}
                     users_filter: (&(|({username_attribute}={input})({mail_attribute}={input}))(objectClass=person))
                 refresh_interval: 5m
-        cnpg:
-            main:
-                backups:
-                    credentials: s3
-                    enabled: true
-                    revision: "1"
-                cluster:
-                    instances: 1
-                    singleNode: true
-                database: authelia
+        dependencies:
+            postgresql:
                 enabled: true
-                hibernate: false
-                mode: recovery
-                monitoring:
-                    disableDefaultQueries: false
-                    enablePodMonitor: true
-                password: PLACEHOLDERPASSWORD
-                pgVersion: 16
-                pooler:
-                    enabled: false
-                recovery:
-                    revision: ""
-                    credentials: s3
-                user: authelia
+                depconfig:
+                    postgresqlUsername: authelia
+                    postgresqlDatabase: authelia
+                    password: PLACEHOLDERPASSWORD
+                operator:
+                    backups:
+                        credentials: s3
+                        enabled: true
+                        revision: "1"
+                    cluster:
+                        instances: 1
+                        singleNode: true
+                    hibernate: false
+                    mode: recovery
+                    monitoring:
+                        disableDefaultQueries: false
+                        enablePodMonitor: true
+                    pgVersion: 16
+                    pooler:
+                        enabled: false
+                    recovery:
+                        revision: ""
+                        credentials: s3
         credentials:
             s3:
                 type: s3

@@ -10,7 +10,7 @@ spec:
     chart:
         spec:
             chart: mealie
-            version: 28.4.0
+            version: 29.0.0
             sourceRef:
                 kind: HelmRepository
                 name: truecharts
@@ -30,31 +30,33 @@ spec:
 
     values:
         TZ: America/Montreal
-        cnpg:
-            main:
-                backups:
-                    credentials: s3
-                    enabled: true
-                    revision: "2"
-                cluster:
-                    instances: 2
-                    singleNode: true
-                database: mealie
+        dependencies:
+            postgresql:
                 enabled: true
-                hibernate: false
-                mode: recovery
-                monitoring:
-                    disableDefaultQueries: false
-                    enablePodMonitor: true
-                password: PLACEHOLDERPASSWORD
-                pgVersion: 16
-                pooler:
-                    enabled: false
-                recovery:
-                    method: backup
-                    backupName: mealie-cnpg-main-sched-backup-daily-backup-20260613000000
-                    credentials: s3
-                user: mealie
+                depconfig:
+                    postgresqlUsername: mealie
+                    postgresqlDatabase: mealie
+                    password: PLACEHOLDERPASSWORD
+                operator:
+                    backups:
+                        credentials: s3
+                        enabled: true
+                        revision: "2"
+                    cluster:
+                        instances: 2
+                        singleNode: true
+                    hibernate: false
+                    mode: recovery
+                    monitoring:
+                        disableDefaultQueries: false
+                        enablePodMonitor: true
+                    pgVersion: 16
+                    pooler:
+                        enabled: false
+                    recovery:
+                        method: object_store
+                        credentials: s3
+                        revision: "1"
         credentials:
             s3:
                 type: s3

@@ -47,30 +47,32 @@ spec:
 
     values:
         TZ: America/Montreal
-        cnpg:
-            main:
-                backups:
-                    credentials: s3
-                    enabled: true
-                    revision: "1"
-                cluster:
-                    instances: 2
-                    singleNode: true
-                database: home-assistant
+        dependencies:
+            postgresql:
                 enabled: true
-                hibernate: false
-                mode: recovery
-                monitoring:
-                    disableDefaultQueries: false
-                    enablePodMonitor: true
-                password: PLACEHOLDERPASSWORD
-                pgVersion: 16
-                pooler:
-                    enabled: false
-                recovery:
-                    revision: ""
-                    credentials: s3
-                user: home-assistant
+                depconfig:
+                    postgresqlUsername: home-assistant
+                    postgresqlDatabase: home-assistant
+                    password: PLACEHOLDERPASSWORD
+                operator:
+                    backups:
+                        credentials: s3
+                        enabled: true
+                        revision: "1"
+                    cluster:
+                        instances: 2
+                        singleNode: true
+                    hibernate: false
+                    mode: recovery
+                    monitoring:
+                        disableDefaultQueries: false
+                        enablePodMonitor: true
+                    pgVersion: 16
+                    pooler:
+                        enabled: false
+                    recovery:
+                        revision: ""
+                        credentials: s3
         credentials:
             s3:
                 type: s3

@@ -30,30 +30,32 @@ spec:
 
     values:
         TZ: America/Montreal
-        cnpg:
-            main:
-                backups:
-                    credentials: s3
-                    enabled: true
-                    revision: "1"
-                cluster:
-                    instances: 1
-                    singleNode: true
-                database: grafana
+        dependencies:
+            postgresql:
                 enabled: true
-                hibernate: false
-                mode: recovery
-                monitoring:
-                    disableDefaultQueries: false
-                    enablePodMonitor: true
-                password: PLACEHOLDERPASSWORD
-                pgVersion: 16
-                pooler:
-                    enabled: false
-                recovery:
-                    revision: ""
-                    credentials: s3
-                user: grafana
+                depconfig:
+                    postgresqlUsername: grafana
+                    postgresqlDatabase: grafana
+                    password: PLACEHOLDERPASSWORD
+                operator:
+                    backups:
+                        credentials: s3
+                        enabled: true
+                        revision: "1"
+                    cluster:
+                        instances: 1
+                        singleNode: true
+                    hibernate: false
+                    mode: recovery
+                    monitoring:
+                        disableDefaultQueries: false
+                        enablePodMonitor: true
+                    pgVersion: 16
+                    pooler:
+                        enabled: false
+                    recovery:
+                        revision: ""
+                        credentials: s3
         credentials:
             s3:
                 type: s3

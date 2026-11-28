@@ -10,7 +10,7 @@ spec:
     chart:
         spec:
             chart: teslamate
-            version: 9.3.0
+            version: 10.0.0
             sourceRef:
                 kind: HelmRepository
                 name: truecharts
@@ -30,33 +30,35 @@ spec:
 
     values:
         TZ: America/Montreal
-        cnpg:
-            main:
-                backups:
-                    credentials: s3
-                    enabled: true
-                    revision: "1"
-                cluster:
-                    initdb:
-                        postInitApplicationSQL:
-                            - ALTER USER teslamate WITH SUPERUSER
-                    instances: 1
-                    singleNode: true
-                database: teslamate
+        dependencies:
+            postgresql:
                 enabled: true
-                hibernate: false
-                mode: recovery
-                monitoring:
-                    disableDefaultQueries: false
-                    enablePodMonitor: true
-                password: PLACEHOLDERPASSWORD
-                pgVersion: 16
-                pooler:
-                    enabled: false
-                recovery:
-                    revision: ""
-                    credentials: s3
-                user: teslamate
+                depconfig:
+                    postgresqlUsername: teslamate
+                    postgresqlDatabase: teslamate
+                    password: PLACEHOLDERPASSWORD
+                operator:
+                    backups:
+                        credentials: s3
+                        enabled: true
+                        revision: "1"
+                    cluster:
+                        initdb:
+                            postInitApplicationSQL:
+                                - ALTER USER teslamate WITH SUPERUSER
+                        instances: 1
+                        singleNode: true
+                    hibernate: false
+                    mode: recovery
+                    monitoring:
+                        disableDefaultQueries: false
+                        enablePodMonitor: true
+                    pgVersion: 16
+                    pooler:
+                        enabled: false
+                    recovery:
+                        revision: ""
+                        credentials: s3
         credentials:
             s3:
                 type: s3
