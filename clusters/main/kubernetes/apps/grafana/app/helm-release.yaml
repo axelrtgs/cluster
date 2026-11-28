@@ -76,6 +76,17 @@ spec:
                     certManager:
                         certificateIssuer: domain-0-le-prod
                         enabled: true
+        route:
+            main:
+                enabled: true
+                parentRefs:
+                    - group: gateway.networking.k8s.io
+                      kind: Gateway
+                      name: external
+                      namespace: envoy-gateway-system
+                      sectionName: https
+                hostnames:
+                    - grafana.${BASE_DOMAIN}
         persistence:
             data:
                 enabled: true

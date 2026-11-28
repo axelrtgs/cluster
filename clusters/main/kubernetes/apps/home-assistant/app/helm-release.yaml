@@ -97,6 +97,27 @@ spec:
                     certManager:
                         certificateIssuer: domain-0-le-prod
                         enabled: true
+        route:
+            main:
+                enabled: true
+                parentRefs:
+                    - group: gateway.networking.k8s.io
+                      kind: Gateway
+                      name: external
+                      namespace: envoy-gateway-system
+                      sectionName: https
+                hostnames:
+                    - hass.${BASE_DOMAIN}
+                # Home Assistant rejects forwarded headers unless use_x_forwarded_for is configured
+                rules:
+                    - backendRefs:
+                          - {}
+                      filters:
+                          - type: RequestHeaderModifier
+                            requestHeaderModifier:
+                                remove:
+                                    - X-Forwarded-For
+                                    - X-Real-IP
         service:
             main:
                 enabled: true

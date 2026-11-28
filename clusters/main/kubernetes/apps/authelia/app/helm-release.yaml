@@ -177,6 +177,17 @@ spec:
                         certificateIssuer: domain-0-le-prod
                         enabled: true
                 required: true
+        route:
+            main:
+                enabled: true
+                parentRefs:
+                    - group: gateway.networking.k8s.io
+                      kind: Gateway
+                      name: external
+                      namespace: envoy-gateway-system
+                      sectionName: https
+                hostnames:
+                    - auth.${BASE_DOMAIN}
         persistence:
             config:
                 enabled: true
