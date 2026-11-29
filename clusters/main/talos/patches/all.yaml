@@ -99,3 +99,26 @@ hostDNS:
   enabled: true
   forwardKubeDNSToHost: true
   resolveMemberNames: true
+---
+apiVersion: v1alpha1
+kind: CRICustomizationConfig
+name: 20-discard-unpacked-layers
+content: |
+  [plugins."io.containerd.cri.v1.images"]
+    discard_unpacked_layers = false
+---
+apiVersion: v1alpha1
+kind: EtcFileConfig
+name: nfsmount.conf
+mode: 0644
+contents: |
+  [ NFSMount_Global_Options ]
+  nfsvers=4.2
+  hard
+  nconnect=16
+  noatime
+  nodiratime
+  rsize=1048576
+  wsize=1048576
+  timeo=600
+  retrans=2
