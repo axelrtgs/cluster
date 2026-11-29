@@ -46,19 +46,6 @@ spec:
           requests:
             cpu: '2'
             memory: 2Gi
-        ingress:
-            main:
-                enabled: true
-                ingressClassName: external
-                hosts:
-                    - host: sabnzbd.${BASE_DOMAIN}
-                      paths:
-                        - path: /
-                          pathType: Prefix
-                integrations:
-                    certManager:
-                        certificateIssuer: domain-0-le-prod
-                        enabled: true
         route:
             main:
                 enabled: true

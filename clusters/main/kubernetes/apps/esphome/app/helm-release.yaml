@@ -49,20 +49,7 @@ spec:
                 secretKey: "${S3KEY}"
                 encrKey: "${S3ENCRKEY}"
         # No app-level auth: the dashboard can flash any device, so it relies on
-        # Cloudflare Access in front of nginx-external.
-        ingress:
-            main:
-                enabled: true
-                ingressClassName: external
-                hosts:
-                    - host: esphome.${BASE_DOMAIN}
-                      paths:
-                        - path: /
-                          pathType: Prefix
-                integrations:
-                    certManager:
-                        certificateIssuer: domain-0-le-prod
-                        enabled: true
+        # Cloudflare Access in front of the external Envoy Gateway.
         route:
             main:
                 enabled: true

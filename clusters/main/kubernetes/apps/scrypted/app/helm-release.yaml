@@ -62,19 +62,6 @@ spec:
                 accessKey: "${S3ID}"
                 secretKey: "${S3KEY}"
                 encrKey: "${S3ENCRKEY}"
-        ingress:
-            main:
-                enabled: true
-                ingressClassName: external
-                hosts:
-                    - host: scrypted.${BASE_DOMAIN}
-                      paths:
-                        - path: /
-                          pathType: Prefix
-                integrations:
-                    certManager:
-                        certificateIssuer: domain-0-le-prod
-                        enabled: true
         route:
             main:
                 enabled: true
