@@ -26,11 +26,13 @@ spec:
   install:
     remediation:
       retries: 3
+  # No rollback on a failed upgrade: rolling back across a datapathMode change
+  # leaves the agent refusing to start against the other mode's endpoints.
   upgrade:
     cleanupOnFail: true
     remediation:
-      retries: 3
-      remediateLastFailure: true
+      retries: 0
+      remediateLastFailure: false
   uninstall:
     keepHistory: false
   values:
