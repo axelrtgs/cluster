@@ -18,12 +18,16 @@ spec:
       interval: 15m
   timeout: 20m
   maxHistory: 3
+  # Readiness depends on an external ACME issuance; waiting on it turns a slow
+  # issuance into an install failure, and remediation uninstalls the issuers.
   install:
     createNamespace: true
+    disableWait: true
     remediation:
       retries: 3
   upgrade:
     cleanupOnFail: true
+    disableWait: true
     remediation:
       retries: 3
   uninstall:

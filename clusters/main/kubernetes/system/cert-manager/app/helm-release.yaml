@@ -26,6 +26,9 @@ spec:
   values:
     crds:
       enabled: true
-    dns01RecursiveNameservers: "1.1.1.1:53,1.0.0.1:53"
-    dns01RecursiveNameserversOnly: false
+    # DoH: outbound port 53 from the cluster is intercepted and answered from a
+    # resolver cache, so the self-check must not use plain DNS or query the
+    # authoritative nameservers directly.
+    dns01RecursiveNameservers: "https://1.1.1.1/dns-query,https://1.0.0.1/dns-query"
+    dns01RecursiveNameserversOnly: true
     enableCertificateOwnerRef: true
