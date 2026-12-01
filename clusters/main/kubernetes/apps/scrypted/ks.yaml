@@ -7,6 +7,8 @@ spec:
   interval: 10m
   path: clusters/main/kubernetes/apps/scrypted/app
   prune: true
+  dependsOn:
+    - name: multus-config
   sourceRef:
     kind: GitRepository
     name: cluster

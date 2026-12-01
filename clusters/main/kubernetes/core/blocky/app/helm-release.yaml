@@ -39,7 +39,7 @@ spec:
         loadBalancerIP: ${BLOCKY_IP}
         type: LoadBalancer
         integrations:
-          metallb:
+          cilium:
             enabled: true
     k8sgateway:
       # -- list of processed domains

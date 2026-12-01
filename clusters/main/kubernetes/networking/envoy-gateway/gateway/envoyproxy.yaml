@@ -14,5 +14,4 @@ spec:
         type: LoadBalancer
         externalTrafficPolicy: Local
         annotations:
-          metallb.io/ip-allocated-from-pool: main
-          metallb.io/loadBalancerIPs: ${ENVOY_EXTERNAL_IP}
+          lbipam.cilium.io/ips: ${ENVOY_EXTERNAL_IP}

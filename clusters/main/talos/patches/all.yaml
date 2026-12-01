@@ -17,13 +17,6 @@ machine:
       shutdownGracePeriod: 15s
       shutdownGracePeriodCriticalPods: 10s
     extraMounts:
-      - destination: /var/openebs/local
-        type: bind
-        source: /var/openebs/local
-        options:
-          - bind
-          - rshared
-          - rw
       - destination: /var/lib/longhorn
         type: bind
         source: /var/lib/longhorn
@@ -97,28 +90,5 @@ apiVersion: v1alpha1
 kind: ResolverConfig
 hostDNS:
   enabled: true
-  forwardKubeDNSToHost: true
+  forwardKubeDNSToHost: false
   resolveMemberNames: true
----
-apiVersion: v1alpha1
-kind: CRICustomizationConfig
-name: 20-discard-unpacked-layers
-content: |
-  [plugins."io.containerd.cri.v1.images"]
-    discard_unpacked_layers = false
----
-apiVersion: v1alpha1
-kind: EtcFileConfig
-name: nfsmount.conf
-mode: 0644
-contents: |
-  [ NFSMount_Global_Options ]
-  nfsvers=4.2
-  hard
-  nconnect=16
-  noatime
-  nodiratime
-  rsize=1048576
-  wsize=1048576
-  timeo=600
-  retrans=2

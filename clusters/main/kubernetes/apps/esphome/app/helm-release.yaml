@@ -36,7 +36,7 @@ spec:
                             template:
                                 metadata:
                                     annotations:
-                                        k8s.v1.cni.cncf.io/networks: multus-config/lan
+                                        k8s.v1.cni.cncf.io/networks: '[{"name":"lan","namespace":"multus-config","ips":["${ESPHOME_LAN_ADDRESS}"]}]'
 
     values:
         TZ: America/Montreal

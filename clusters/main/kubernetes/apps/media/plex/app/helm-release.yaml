@@ -90,6 +90,9 @@ spec:
             main:
                 enabled: true
                 loadBalancerIP: ${PLEX_IP}
+                integrations:
+                    cilium:
+                        enabled: true
                 ports:
                     main:
                         port: 32400

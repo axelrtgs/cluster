@@ -15,11 +15,11 @@ spec:
           "type": "macvlan",
           "master": "${MACVLAN_MASTER}",
           "mode": "bridge",
+          "capabilities": {
+            "ips": true
+          },
           "ipam": {
-            "type": "host-local",
-            "subnet": "${MACVLAN_SUBNET}",
-            "rangeStart": "${MACVLAN_RANGE_START}",
-            "rangeEnd": "${MACVLAN_RANGE_END}"
+            "type": "static"
           }
         },
         {
