@@ -61,6 +61,10 @@ spec:
           - NET_ADMIN
           - SYS_ADMIN
           - SYS_RESOURCE
+    # Requires Talos forwardKubeDNSToHost: false; with it on, eBPF host routing
+    # bypasses the host stack that delivers CoreDNS queries to the host DNS cache.
+    bpf:
+      masquerade: true
     cgroup:
       automount:
         enabled: false
