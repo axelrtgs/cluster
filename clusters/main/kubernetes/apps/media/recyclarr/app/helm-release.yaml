@@ -55,3 +55,11 @@ spec:
                       src:
                         enabled: true
                       type: restic
+        workload:
+            main:
+                podSpec:
+                    initContainers:
+                        # Install-only "recyclarr config create" fails when VolSync has
+                        # already restored recyclarr.yml, so a fresh install never completes.
+                        initconfig:
+                            enabled: false
