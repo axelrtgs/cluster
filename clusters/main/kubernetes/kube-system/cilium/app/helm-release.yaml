@@ -64,6 +64,7 @@ spec:
     # Requires Talos forwardKubeDNSToHost: false; with it on, eBPF host routing
     # bypasses the host stack that delivers CoreDNS queries to the host DNS cache.
     bpf:
+      datapathMode: netkit
       masquerade: true
     cgroup:
       automount:
@@ -74,6 +75,9 @@ spec:
     # restart and the two fight over the CNI chain.
     cni:
       exclusive: false
+    # Cilium caps the GSO/GRO size at the smallest limit across native devices,
+    # so virtio NICs stay at 64 KiB until the mlx5 interfaces are in place.
+    enableIPv4BIGTCP: true
     enableRuntimeDeviceDetection: true
     endpointRoutes:
       enabled: true
