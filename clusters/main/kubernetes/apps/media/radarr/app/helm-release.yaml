@@ -83,3 +83,10 @@ spec:
                       src:
                         enabled: true
                       type: restic
+        workload:
+            main:
+                podSpec:
+                    containers:
+                        main:
+                            env:
+                                RADARR__SERVER__ALLOWEDHOSTS: "radarr.${BASE_DOMAIN},radarr,radarr.media.svc.cluster.local,localhost"

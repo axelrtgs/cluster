@@ -83,3 +83,10 @@ spec:
                       src:
                         enabled: true
                       type: restic
+        workload:
+            main:
+                podSpec:
+                    containers:
+                        main:
+                            env:
+                                SONARR__SERVER__ALLOWEDHOSTS: "sonarr-kevin.${BASE_DOMAIN},sonarr-kevin,sonarr-kevin.media.svc.cluster.local,localhost"

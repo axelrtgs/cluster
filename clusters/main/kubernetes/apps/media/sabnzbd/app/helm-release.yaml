@@ -90,3 +90,36 @@ spec:
                       src:
                         enabled: true
                       type: restic
+            xff-entrypoint:
+                enabled: true
+                type: configmap
+                objectName: xff-entrypoint
+                defaultMode: "0755"
+                targetSelector:
+                    main:
+                        main:
+                            # The image's entrypoint only runs regular files found directly in
+                            # /docker-entrypoint.d, which a whole-directory configmap mount is not.
+                            mountPath: /docker-entrypoint.d/10-xff.sh
+                            subPath: 10-xff.sh
+                            readOnly: true
+        configmap:
+            xff-entrypoint:
+                enabled: true
+                data:
+                    # SABnzbd refuses to change these protected keys over its API, CLI or env,
+                    # so they are written into sabnzbd.ini before /start.sh launches it.
+                    10-xff.sh: |
+                        #!/bin/sh
+                        test -f /config/sabnzbd.ini || exit 0
+                        grep -q '^verify_xff_header = ' /config/sabnzbd.ini || sed -i '/^\[misc\]$/a verify_xff_header = 1' /config/sabnzbd.ini
+                        grep -q '^xff_trusted_hosts = ' /config/sabnzbd.ini || sed -i '/^\[misc\]$/a xff_trusted_hosts = ${PODNET},' /config/sabnzbd.ini
+                        sed -i -e 's|^verify_xff_header = .*|verify_xff_header = 1|' -e 's|^xff_trusted_hosts = .*|xff_trusted_hosts = ${PODNET},|' /config/sabnzbd.ini
+        workload:
+            main:
+                podSpec:
+                    containers:
+                        main:
+                            args:
+                                - --inet_exposure
+                                - "5"
