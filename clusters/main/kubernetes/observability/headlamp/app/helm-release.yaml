@@ -50,7 +50,7 @@ spec:
             value: "6443"
           - name: KUBECONFIG
             value: /home/headlamp/.config/Headlamp/kubeconfigs/config
-        image: alpine/kubectl:1.38.0@sha256:3aadfa9152cc8d7aa76b75aa6104f4ee182b07013209d04a1b292aac83b65a5b
+        image: alpine/kubectl:1.38.0@sha256:74859cc747b40a33a151ebdc1da4849ea6c2b91c8cc9377e697c37e583a8ff4d
         name: create-kubeconfig
         securityContext:
           capabilities:
